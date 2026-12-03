@@ -45,7 +45,7 @@ inputs = {
 	# Leave empty to auto-request/manage ACM cert in this account.
 	gateway_certificate_arn           = ""
 	gateway_subject_alternative_names = []
-	gateway_tls_policy                = "ELBSecurityPolicy-TLS13-1-2-2021-06"
+	gateway_tls_policy                = "ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09"
 
 	approved_public_listener_ports = [80, 443]
 	public_ingress_cidrs           = ["0.0.0.0/0"]

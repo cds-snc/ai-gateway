@@ -245,7 +245,7 @@ variable "gateway_subject_alternative_names" {
 variable "gateway_tls_policy" {
   description = "TLS policy for the ALB HTTPS listener."
   type        = string
-  default     = "ELBSecurityPolicy-TLS13-1-2-2021-06"
+  default     = "ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09"
 }
 
 variable "approved_public_listener_ports" {
