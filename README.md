@@ -171,7 +171,8 @@ on their labels for every request **except** a `POST` to a model-call route:
 
 - Rules: `GenericLFI_BODY`, `CrossSiteScripting_BODY`, `GenericRFI_BODY`,
   `EC2MetaDataSSRF_BODY` (common); `Log4JRCE_BODY`,
-  `JavaDeserializationRCE_BODY`, `ReactJSRCE_BODY` (known bad inputs);
+  `JavaDeserializationRCE_BODY`, `ReactJSRCE_BODY`, `Java4Shell_BODY`,
+  `Ruby2Shell_MethodOverride_BODY` (known bad inputs);
   `SQLi_BODY`, `SQLiExtendedPatterns_BODY` (SQL injection).
 - Routes (exact path match, labelled `ai-gateway:llm-route` by the
   `LabelLlmRoutes` rule): `/v1/chat/completions`, `/chat/completions`,

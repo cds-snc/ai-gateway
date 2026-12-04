@@ -31,6 +31,8 @@ locals {
       "Log4JRCE_BODY",
       "JavaDeserializationRCE_BODY",
       "ReactJSRCE_BODY",
+      "Java4Shell_BODY",
+      "Ruby2Shell_MethodOverride_BODY",
     ]
     sqli = [
       "SQLi_BODY",
@@ -46,6 +48,8 @@ locals {
     "awswaf:managed:aws:known-bad-inputs:Log4JRCE_Body",
     "awswaf:managed:aws:known-bad-inputs:JavaDeserializationRCE_Body",
     "awswaf:managed:aws:known-bad-inputs:ReactJSRCE_Body",
+    "awswaf:managed:aws:known-bad-inputs:Java4Shell_Body",
+    "awswaf:managed:aws:known-bad-inputs:Ruby2Shell_MethodOverride_Body",
     "awswaf:managed:aws:sql-database:SQLi_Body",
     "awswaf:managed:aws:sql-database:SQLiExtendedPatterns_Body",
   ]
