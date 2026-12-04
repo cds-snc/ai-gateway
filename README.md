@@ -162,6 +162,29 @@ LLM prompts can be larger; the other managed rules still inspect the portion
 available to WAF. The WAF ACL ARN is available from the
 `litellm_waf_web_acl_arn` Terraform output.
 
+### Model-call routes
+
+Coding-agent prompts routinely contain file paths (`../`), HTML, code, and
+SQL, which trip the managed body-inspection rules. These rules are set to count
+inside their rule groups, and the `BlockBodyRulesOutsideLlmRoutes` rule blocks
+on their labels for every request **except** a `POST` to a model-call route:
+
+- Rules: `GenericLFI_BODY`, `CrossSiteScripting_BODY`, `GenericRFI_BODY`,
+  `EC2MetaDataSSRF_BODY` (common); `Log4JRCE_BODY`,
+  `JavaDeserializationRCE_BODY`, `ReactJSRCE_BODY`, `Java4Shell_BODY`,
+  `Ruby2Shell_MethodOverride_BODY` (known bad inputs);
+  `SQLi_BODY`, `SQLiExtendedPatterns_BODY` (SQL injection).
+- Routes (exact path match, labelled `ai-gateway:llm-route` by the
+  `LabelLlmRoutes` rule): `/v1/chat/completions`, `/chat/completions`,
+  `/v1/responses`, `/responses`, `/v1/messages`, `/messages`,
+  `/v1/messages/count_tokens`, `/v1/completions`, `/completions`,
+  `/v1/embeddings`, `/embeddings`.
+
+All other paths (including `/ui`, `/key/*`, and admin routes) still block on
+these rules. On the model-call routes, LiteLLM API-key authentication is the
+security control, and WAF logs record the matches as `COUNT`. Route and rule
+lists live in the `locals` block at the top of `waf.tf`.
+
 ## Deploy
 
 Run from `terragrunt/ai_gateway/`:
